@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintHub - Online Printing Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4ade80;
+            --warning: #facc15;
+            --danger: #f87171;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            font-size: 32px;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .main-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .main-title h1 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .main-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .flow-steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 200px;
+            text-align: center;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            font-size: 32px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .step-icon::after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--light-gray);
+            right: -60px;
+        }
+        
+        .step:last-child .step-icon::after {
+            display: none;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .active-section {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .shops-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .shop-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .shop-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .shop-info {
+            padding: 20px;
+        }
+        
+        .shop-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .shop-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .shop-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .rating {
+            background: var(--warning);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .file-drop-area {
+            border: 3px dashed var(--light-gray);
+            border-radius: 15px;
+            padding: 60px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            background: var(--light);
+            cursor: pointer;
+        }
+        
+        .file-drop-area:hover, .file-drop-area.dragover {
+            border-color: var(--accent);
+            background: rgba(76, 201, 240, 0.05);
+        }
+        
+        .file-drop-area i {
+            font-size: 60px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .file-drop-area h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .file-drop-area p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .file-info {
+            display: none;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .file-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            display: none;
+            border-radius: 10px;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-card {
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-card:hover, .payment-card.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .payment-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .delivery-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .delivery-option {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .delivery-option:hover, .delivery-option.selected {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
+        }
+        
+        .delivery-option i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .delivery-option h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .delivery-option p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .extra-fee {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            width: 33.33%;
+            transition: width 0.5s ease;
+        }
+        
+        .order-summary {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding-top: 15px;
+            color: var(--dark);
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .confirmation i {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 30px;
+        }
+        
+        .confirmation h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            .flow-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step-icon::after {
+                display: none;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+           
+        </header>
+        
+        <div class="main-title">
+            <h1>Professional Printing Services</h1>
+            <p>Upload your files, choose a nearby print shop, and get your documents delivered to your doorstep</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div class="flow-steps">
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h3>Choose Shop</h3>
+                <p>Select a printing shop near your location</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <h3>Upload & Pay</h3>
+                <p>Upload your files and make payment</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Delivery</h3>
+                <p>Choose delivery method and get your prints</p>
+            </div>
+        </div>
+        
+        <!-- Shop Selection Section -->
+        <div id="shop-section" class="content-section active-section">
+            <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> Printing Shops Near You</h2>
+            <p>Select a printing shop from the options below:</p>
+            
+            <div class="shops-container">
+                <div class="shop-card" data-shop="1">
+                    <div class="shop-image" style="background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUTExMWFhUXFxgaGRgXGBgdHRcXGBoXFx0YGB0YHiggGBolGxgaITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGjAlICUtLSstLS0vLy4tLS0tLS8tLS0tLSstLS0tLS0tLS0tLS0tLS0tLS0vLS0tLS0tLS0tLf/AABEIAMIBAwMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAEAAIDBQYBB//EAEkQAAIBAgQCBwMJBAkCBgMAAAECEQADBBIhMQVBBhMiUWFxgTKRoQcUI0JSkrHB0WKi4fAVU3KCk7LC0vEWMyRDRGPD0yWDo//EABgBAAMBAQAAAAAAAAAAAAAAAAABAgME/8QANBEAAgIBAwMDAAkBCQAAAAAAAAECEQMSITEEQVETFGEiMnGBkaGxwfAFIyQ0QlJi0eHx/9oADAMBAAIRAxEAPwC1snkaLApzoDSArmOgVdillrtADCK6VkRXZrtUBWMhRjRKXBFFMAd6iFgTNADxSNONNpiFSIBEUprq0DAktlTRe9SFaZtQAPhk1c98fAkfhFcvW5qXDbbd3+UVKVoEQ25iug1JkpFaBjCK6DSrppoQ01Fctg7/APFSCuNQBGojSlcp0Vx1oAhppNOiuGgCImmNHOnuRUcjzoA45qF6fcahbhoA5cNCXDTrtyhbt2mScNylQbXta7QB6KGkTXRVBYxuUzmBHdP8atcHjA42I89j5VmUFNcAEnaorWLRtm/L8a5fZCCCw1qgv4lbbQQT3ECR/CgDTTTaqMHxGYBBjv8A53o4Ypdp+FAwtadQoxgjSs50kxhLqJaByAb36fzpTEa7lTCKz3COJ3MwBDlNu0NvEE71efO08aAJQvfTgKgOMXxrnz1fGgYSx0qnbHu2YgLkgxvPvoy9ihBgHbwqk+cQpGRtjy20pgaHDOCvcZ/DT8qlJqpweN09kxJO/eSfzor594fGgRBfdrvssyqPskgnzIoy0xgBvf8ArVUHYHs6DuIn40QmKbnB9KALCob1yO4edQfO27hQnE7j3LZQECe7ffxpgdHE2Y9gCO8zr5Udh8RnG0Eb/wAKzVrB3FOlz0irHC3HUbg+lAUW7mm5vCgTinpvzx6ADyaHxV4Isn/k91CnFt3/AIUJi8zgSToZpi3H4YM7S+vcOQFGMoXQVV2y6/XMelJ7795oGG3GoO9coa7eY8zQzE99IGEXHAqsv4gd499PuT31mONYTK+bk341SIexYXMfqYWR3zSrPRSqqIs9NFupSTprRAsL/Wj7j1wWbfO57rbVhqRvQsLZkyaMNnTWmI9sRFw/4Z8tdd5okOnNz9w/maTkAM1sd9PVKlJT7TnyT+NMN9O66f7g/WnqQHQlN6oTzmmHFjkl0+g/Q0uuP2GA/tD/AG07AlFullNQXcQRGjCTA21Opjca6H3VAMVd+w33R/uFFgH5aRWhLeJfmlz7qD/UakNxvsXf/wCf8aLAKVagxCgKxPcfwqG4WIMJemNJZQPhQ1+1PtWHaZ5gnLB55fLSaLGWNtAAB4U8LVdZwZBnqmiORAM+i1MbTTAtXe+cx8NPZinbFQXkpRQ4sXPs3PvH/wCumth7x2S57z/9dFsKCorhWgjhr/2H/f8A9tR/NcX9k+qt/tot+AoO6uuZaDGExn2B6oT+Qp3zTGfYT/Dot+ACCophFDnh2N+yv+GKiu8Jx500A8ET+FFsCZ7yj6w99LMDsRQv9C40d3+Gn60y5wa/mCsBmIJByAezE6qdNxTsAtiKie2KGt4VhIbkSDE7gkHY94qRsGPskz3M2h011aCIn4UrYjjoKEdwSRI038KIHDO/X70f5vxpr4AgdmAPI/maNwKbH8Tt25zE+Q3PlVPf4wl0FMpE/aIEeOk1c8R4a7qwIB001K695g6jwqjsdHmHtNB8NqtENMrCT4Uq69kgkHcUqsg9wGHXuFJrA2ge6iitK0sma5joI0w4HIfCplt127cVFLNoBvpPwGpPgKq34/En5vegd4UH7paaTaXJUYSlwWht1w2BvFVydIbZthwlwgtGVVBYHXcTtp8RTE6VWWkJavNG+VAY8+1RqXkr0cngtxYHdTWsDuqk4Zxq5fuHJCoNApXUg/WLZoB30jl60XxLGdXdBy32IX2U0TeZJJGZojTWKNcQeGalp7htvDEoFMyrl1IjTU6a94Yr5GrC2fF/3P0qmwHHLdx+rZXtvBIzxBA1MEHu19DTLXSeyxYBLhAVmDBRDhdDl1k66ctuVUpIH08+KNAH8W/dpZ/7X7tZDHdLM4UWc6AyWcorFV27IzQddCTtV9g77Cyblxs0Ak5RGijWB3kg6Utauhy6aUY2ywLH9r92ocRiQmXMxGZgo9nVjsPWsmOl7ljNpergFipYlATlknTXwq4bha3gpJ+j3KmSwuAwWDkzyWDvodTJFNSTdE5ennjX0kF4niqIpY3CQI9nKxhssGEkx211/aFPfiKAOTc0tmG1TstAOU676jTxqn41hbKEKtpixgwqjKAFRACSVVQRbQROuQabUJhcUvZtXjfQs4ZW7MG5GssC2YliWg7SBsBTc4p1ZKwTatIv7fF7bLK3CTKjKCucFwGClZzBspzQRMA1GvG7Bn6YDQEEsBMqH011IVlJG4zr3iqS/fwltiEsXLgstqyzlQrmEAk7LmaJ2k0+7iMNCqlq7cZ0aO0xbISDuzTMqIHKI0o1xK9tl8F1heKW3CQ57dvrAMw0T7RytEcpEikeJpkLy8BisZmmdxIzdmVhhMaEVQY7iNm2mQpel1l3ASYaTkkGFg6aCPOgsBi7VlEF+29wkBlygFJbXs9qC0FZgbip9RXsWujyON/kaxOJWi7rLdgLJzvElnUqO1JIKa8u0PQnD4m08hHzZYmLrGJ1E9rSRWOxPHbIztZw7peCnVgAFBI7RWSJE6GNNBtU3DeNXVTM7XbxUqCmVQRnUxEHVZG9N5Eil0eTTbNg8eP3m/Wo2HgfvtWS4l0g64GwbN5GaPZYBo9rmNiKf0et3VJENALaOwJCRADEftD0mpllSqhPpWo6pbGnf+z++36UK4gyEExE5jt7qrOJ8d6q5k6h20BDAiD5acqpOJcZbEKQlu6hXmLuQAnm20+VU5ImGCUt+3kusNgQo11JJJ82JJ+Jp/U1TpxS9ZADWgwISbhuhUzFRMDLprMxO0imf9RXiSPmo0mT1kLA0nMVAI9aFNNA+nn2/Yt3tnuqE2++sjfvMbxuuurdtfpRAAOysNH2iPOtNwrEq6DkIkT3UvUV0E8DjGyPErVXiLfdV5fiNBNVt9156ef61oYGexHD7bsWMyaVS3sWoYjX40qNQafg9NtYlXLKDOUwdCNfAnQ+lFrQNjXX40HxPpFYsNkLPcuf1dtcxHnsB76z3Y7Bekdu7cuqqgtbAgrmC9rXUzuIiInntUNpsWM1oZSDoO5JkRHtEieYOwqYdMVGUXMPeTMYBKiPx18txVq/E7K22vF8qDcgeMaACSZrKWOV8/z8Toj1CUa08FBc4TetqySVRVBU5oBcxqxHjpB/jTLNm7cCZ0A6s5iQ4Z7hUaAZTlUk/WPf6Vf4LjVq+CLLSSYBZWAMQWAzDcL+IqyWzscuscoo9J3yWurl3RW4K1kssy21tuVMQBCsRvoAIB5gbCs7hsNjElho2YFma4jFzqIWZC6E6nfv5Vd4npNYt3jh2uMLuZVgKT2mAI1II+sKJ4hxy3YVGuXgFuSV7AOaImAo5SO7ej0pKkv0FDqVG3V2Vg4fdvM910yzaZFCkNGYEFiV0J7R0HLy1C4fhrifRraQOdA+aZ8cvtEju20kitfZxjMsqJExJEEEbgidPLeguKcetWGC4i8qMe0oyOdtJ0B5+W1L0m+/5F+7aTtKiqwHCRnW01sFUgBpEsSZYwNgPHup3SC1d69SgLIigBQ4WLmpkyddx/O5lnpZhWYKuJUljEdVckn3AVFd6T4PrerN9S+YJpabRicsZipG/Paj0JK/P7E+7+lqZVLauvbNl1HaYS4yiFBBhQBqTHx1rZ4GyVQA6HUx3SZiqfiXSHCWbwtXLz9YcsBVc+37PaRQNfPnQeP6VYC07I1xyyxPZdh2gGG/gRV4sMk7/QjN1KyKuADH2rgxF24QWYswtksoVQZAkH7I5eG3Onu924ba3AvYuBi4KdrKTAUKBqQ0e7bWpB0y4dvLT39WffVjiekuBslSzQXE/wDbYmD3wpg686Hhne/Jr71VwtikXD3rfW2wqsrl4fMNA4ykkbzHuPfU2J4Oym0QocKo7LNlkhicwnQSTMHw3qywvSrh9y4EDy5mPonGwJOpWBoDTMV0v4erMjOZVip+jYiVJBgwQRI3FL287+fsD33dFWy4qHVijB1K65RkBBBGwLaHx2FMuYN06lkMm0rLDGAcxckrMQe2d+5at8P0r4fcZbYuGWMLK3FE8hOwJ21rvGOkOCw7dVc7JZQ3ZtkyrTBlRrsafoT4/YXvfhUVuHs3Lt5XdVXKhRV0bMDmBzb6Q7b+HKieM4W2lrqbdxVa5DAAEBwvItrvmkSeVS4PpdwxiFFwKTza0yj1YrA8zpXOkXE+HWyovNBZZX6N2BElTssAyI5Gl6Eo889l/OQ95ck+EiptYq+CAIVVUDLcKMW5RmiRv4DT0puARrdyc4sFyCiZcwPftoAdtxPhAqFOLcLnS86g/sXgPXwqzxjYHCql8sWDmFZFzwSuYHtHYrJBG9Z+nkTS0v8AL/k0l1GOUXv+AHj3u4kqjZXCPmABCrdtkhRBVmAYEHSZGY8xUtzhN63KoivaYdlbknIfD8df+X4HEYEWjiQxRBJPZYHR8gAAY/W5DvqBOnFskratYhwOeRSfDZvxrVY55LfFGUupjGlHgmtdG3a3akgm2W7LCQVYzlE89vDXwqK5wi7ZPYyZTrkfNlnnGUQfI/GjMN0lS5ZuXCrg280plhzkUOQsORsZgkbGqq306w53svHiE/NjT9Btc8Gfun34J+E8LVVyPD9osQASBIAAUEanTuqyWzkOlk5ftEjQDuWJ9P8AigsH0rtMGZUIVJJkgECC2wMGYIAHOo7PTUv7GFuso0JBGh38uR5044knb5Inlci8ayrCV27xWd45hWAmJG/uqywfSPDsWBtXLbRqGUa/dJ5nw3o1mS6hgEowOoHpy2NabcGa2dnnjWsROlsR4zNKvRbCHKJAn018fCd4pUaV4DXLyHnsWywHsgnly8TXnT8IxKu1wP2u0zHUEj2iXDCOUxqNK9E6RcBF6yUa46qO12RJJGwIHteUbx3VmcH0PvMAp63IPqu0KPT9Km9P/lk1YH0cxuIvFg6rcACgHIoIaRAlQJGXNMzHhOsvTnHZry4W2NFiQObt7K9wAB/e8Ku8PwG6t1CuZRaBhVMITrLftE+Ph5VW4joVcdmZusLMSSZTcmTypRnDVf7DcZVRd9F+GrbUGCcoyr482bXvPwq/N4jTKR7jWN4X0Re1nZRcDFYDdkMs80jnsf7taPo1wlsOhDFm0J7RlmY6knkNoA/5qU1wr/As83xdxX4m9xiAovMSx2i0CAT9wVPw0tir4vESlvLbsJ3sBofSc5/aZeQNFXehDEljcuZmJJ+h0k6838a2fRLo/wBUoYrGUZUB3A5sf2mM+899XLLGW0Hvx9iIjFr63BacNwC2rYUb7k97Hc15J03uNiOJOqDNky21ExOQFmBMiBmL869sa3An4V5Bb6L31u9ct4i5mLE9Ufaac31joZPvq4Thj5dbbCmnLgI4NhCHZsRhbNpVEhrYt5ueYypMQs8hvWFyXH6y8BGUhmIPsl20/er0a3w3FNYxIuXQ5ZAoJSAis2VuUyQ591DdHeipFrEWWdC15DlIzQMisUJkT7ZnSfZFTiywi221baW18ff9rCcW6SRl8BiPnPELdwjcq0d3U2gR6Tb/AArbdKuC2reAuYgqhYogH0aZpdktg54mQDM+FUnR7o9cs3esdrRAVh2CxMtA+so5Fq3fTvhly7gRZt5R2rcliYCrJ5A8wKHPHLMqf0Ul325/6ElJQdrdnn/QPALcEMitnu5SWUN2QqnmP2jXPlKwws4i3bUz9FnJiPadx6ex8a03QThDWGRGKk9Y7ypMaooG4H2PjQvyh9H7t/F5lKBeqRe0xBOrnSBtrTxzxvLKbe10ne3CCSloUUtyo4Irs8NgxaAUnP1bL9lYBI5gmhcfw65h8S94qrJnvPAYDssXyzO0BgfT1q/4fbx3Wr1rWmt6loCieyY+qDvG1CYPgmIXHdbcyZBcvGC0gBxd0g7yXj1qIzgpybkqrs7vnv5KabilT5M9jEbGXR1aZAEAYkgwJP0jkRr2gNNeyAJNS/KBbJxCEk9qwCPI3L35zVt/0vfwuKzWkD2wZQdYoLW3Ewcx+ySuvMT3UZ034NexDWTbUN1ds22OZF2YlfaYToeXca2WSCyxqSqn3+zkjS9L23syXGscmJa2tq1DDMDAXM85YWFGywYnXtHaKO6W4J1sYUtuoKMZ3bLb9/strXonAsKboW3dLDLatyA2mZVVWHMHXuoX5ReBlsHbWyslbwMZh7JRwdWI55ajHlc5xqlGN97HKNRfds8vxmPtPZS0uHQXFKTcXKGOVcpEKgJzEg6k/nV9ieGXRw4q6kNaAcqd1HWEAHuIS4dOW3KpB0auXcIFKZb9nNAzL27RfMQSDGjXCRJ5N3irbgq3/mt7D31IzWnthsyGQVYIZBOqnTXlHdV5skKi4yVKW++/3fAoRdu1yij6NYH53hHw+bKyucp3iQLiyO4srjTvoPDWsfhAQiZkkmABcWTAzdntLoB3ba1b9D+HYjD3CXQBWVT7aHtoZUQrE7M3Ku//AJNCQVtXjPtNlmfRkY+ZHrUuS1yinFp703/PA0vopuznR/pIt+8lq+gViYBWcrbgoysSykjQanUxArKIrYbEskZ8jskHZxqoO3PQitFhOA4m5ilv3gqEOjmGUzkiFVVZiDCgSfOTTulfRu811biJIuICe0o7QJXmQdgtOLxRnoVbrffYT1uN+OB2Au3XuZLuFyIwYE6jlMExpOo23IoC5wbF2Hmw2dWEjUBivLMje0d9RPptVgb3Ef6i2fu/k8D3VacUbHB8+HRXs5QOpbK2VhuQCQZM/UbnWai4TpONPtdlXqXfYyQ4riLbRfQ6k+0mQ+hgT7jXo3Rgo1mV1B7QncBhMEfHu1rGcVu468nVtgig0kravcoMjOSF8/Gr3o1YuWUtKR2xIYA7BmJCyDEwZ8/KqypQSk0k/CFBt7I1UeHwH6UqLNpvGlTGEEgtmPsW9zyzDf7o+J8KFw+Lv4iWtlbduSFLAsWjnGwH861atw1WtdVrBEGDr5zzPnUPDOAC0w+mcga5JhZ7yBvUNOzXHKCi2+e21ldxHFXbDWZIcNOfKoliCPZ9DFFLirwDXbipbtqJykS58CZABJ8PSrN+EZsQt5mkICFSNieczqfTkO6ucf4W9+2LaMqiQTmnWNhoO/X0FJxkrf4GinjemLr5fjcziccxBRWHUszMQLYDFvMgNprRuL4u4vG0qWyQozZmyw0SQGJgxMe+iMD0buC6l1zaHVqAq2gRmKgxmJHPmdZoWz0dxKl2ZLFwucxzFjqZOm0b1l/aI6f7vJ7Ncfm/w4RLiuKXLdtWa0MzvlRVcGRGrAiecCpsLxRzfWxcsFGImc4aNCdYAHLvp2L6P3Lt60HAWyigdkgaxJygyR2oHkKm6KcFe01w3EgmApJUmNZHZJ/Zq1r1fBnJYFjb2uv1e3fty0T492tgFbb3JOy8vE0JgOKC7cNvq3UgEmY7Md8bUXxq3iGfJbRur0kqQC20weXdt76lw2APzd0SybZiACZLd+vPTT1qm3q2Mowgsacqt/PH27/sVlzjtqYhysxnCjL8TJ91EYrHW7dxEYmXAIOmXtGBJ9Kf82uXLCYcWSn2mYQAATr5k60LxPg7XblzLMW0AXTfLAiT5N8KnVKjRYsLdPbnvfhJhd6+i3Db+sELnTSB49/60InHrJ3z/dqDB236vEXH1PVLbE+PZ/IU/hBKqqi+U7XsBJmT3zzHhR6j7D9tBJ3vVfpb4TL+1azAMBuAfGhutstc6vRmkrqpIkCSuYiJjlV665VLQdATA8O6s3hLZW6GbLOZ3CFtsw30Gp0j0NaydUceOKkm39wY3CUO9tPVV/OocZhbCDNcRY2kpPvIBir22SyCdCdwDsd4mhcZeVFJukZDpG5YRtHOqcVVkRvVX6FVYTD3tlR4HNNh4Zht5U29gsOxNoLbz9wUSN42GhFVN6wRN60l1LcwrE6gHTvmPH4zV90cuWskIAr/AFu9v2p5j8JrKNSdNHXlwKEdUW2v0fyBucNZfKerttG2gMH/AIpXcbhmENctsDyJBoHpvhwbqt/7Y9YZq5h8DcygjCWoIBkPyPOM1LU7cUil0+P04zbe/wAr9ww28Kig/QqrggE5RmHMA8xUa2sD9qz/AIi/m1d6YYFBh1yCAj6d0EN+cVVW7KvhNMMSwBHWgDQgzJI1MDv0qZNKWlxXA8WCM4Kdvd12L3+hMOdRbUg7EflGlD4m1hJyu1nMNILLm05bzQ/R+2/zO+qMCYaADqvZ18p1j1qLohg7LrczIrNI0YA9mOU+P5VSadJRW5MsCiptyf0XQavDMOIYIvmdR8TFNx+EtXQA0GDp2v0O36VXhDhsX1a/9pyOydgG0n0Pwo3jPRe04LqRbbcn6vqOXmKaSppRRm8ajJapOnwwRuA2fskf3j+dTYfAWVDKFBB3EzqNNNdDvVAvEr6KbYuSNg28D9knWD/xFaDgHD7AXNaIZ47RPtD0+qPx8aUFCT2iis2CWONyf8+fAx+CWTyYeR/Wo7XCLdtsygkjv19fOrsYWKk6jwrVYYJ2kcut+SsW2TrSqxbh6kzr6EilV0TY7hru1sNcXISTpPIHRtfZkaxykVkekMXSxb7XZ17tq1/F8VktnvYED8z/AD31heIY5F0blvz31/AikkKzzbi9zEpiDbs4i8CAM2W5cUA78j3RtRtjinE0icXeA8bx/wBSmpeEx11xm9p2JGn1BoJjbSB6UZxbhl2630dsXJAVVkDtMeU6TtW2j6NnO8r1UMXpLxRf/VXD5spj92jcD0y4rJBuk+aWz4VSno/dDuAysltS5cHs5gyr2RzzEgA85BgbVpeC4TQFtSY1/OiENTDJl0onHTTig+sD/wDpQ/8AyipLHT7iREjq2B59UIPuumjryW1HagagepMD413ELbRGZl0UEmBO1avDExXUS8EK/KJjxvasnzS5/pJqa38qGKHtYayfI3x/8Zp4wyHkKjXh1uS2QTtPgNY+NL0UP3DC7Xyqt9fC/ddv9aLRB+Ve2P8A0z7f1lsfi1V39GIeVdXhNs0/QQn1XwWSfKzhyO1YceHWWj/lJFOHyq4Tnh7voEP4GqpuB2zVVxPhuHtZc4UBiRmOwPKYB/kUngrcceqt0ka5/lXwext3/Lqya5a+UThhIYreVhpJsn8q84bh1lgSADPd1cidOZFMs8OwyRmbSQpjIdSYnQ7bVk8aZusrR65Z+UThv9cR/aRh+Ncbpfwe42ZsRazae0WG3npWHs9FrZEqxHqfyNJuifc7fff9a19rsZLrEnsemW+lXD7ggYqwwOkZ12rmEHD5Vrd22SDoRe5/ery650R/aP3j+ZqG70OP8hT+IpPpm+So9aorZ0ewcQwOHvkFnGgjRl86DPRnDHZ29GX9K8iboc88o5QlvT92uJ0dvDUMw9AP8sVL6O3bRpH+ouKpSo9p/wCn7XUmzLZSZmRI220jl3VNwzhCWVKqWIJntR3AcgNNK8Tbh2LG15/e/wCTVxfn9uYvv77h/F9KXtWt6H73UtLlzv8Aeez8L4DbsOXRm7QggxG88hQ9/oymfrLTtab9nb0HLymK8mXinE12xVzyzH85p/8A1TxVf/OJ8yP9lT7baqLXWtvVqPU7PRgdYLly41xhrqANRtO9LjHAbl7TrsqadjL8SZ1NeVj5QOKruyHvlZqW38p/EV9pFbyCj9al4VVUWuqlqUr3+49WscFtrb6rq1KcwdST3k9/iKpr3RErczWbhTumZHgCNxWMw/ytYmYezA5lcpI9DH40Rf8AlgVCAVZh3i3t55mHwpPEns0OHUTi20+fvPQ8Jhbqj6RlYjmoifMd/lQ3E+KLaudSLbvcZCyxAUnUKmYnQlhlmCAWXaRVfwLpY+JAKW4n7Sle7fU99XXFcIbloXQGF22CVNpgGg+0oLAgyBsREhfOqSoybvcyDcexD9pX6oEA5Pm73MumozqQDr4AjYgEGlQGL4ggdvp7jazmtEIrTrmyx2WMyw+0W2pVRnr+TRccvZnPcvZH8+deZ9PrQtWeyzG5dcKuskmANDuIVQB5ivRLorz3HxiuKhT/ANrCLJ7usJBInlrl/wAM1jxubULDcBNpEky+USYEk89uU0fwuwtpmdrupjKGYDL3kHQ6+ffVxjBPcPNh/pmqriaaptEFtJ8Rr7j76w1tcmmlVY7pHirVrDqtooWablxkymFWVt25EiSSzEeC1i8N0oxCGItwPA+7Q0f0hW4UCopOsmOQFZ1OHXYnJEnnp/POtI5Gu5PpxfKNlwvpDeugmF0Mc96ObizkQVQjxB/Wqvg2EyWVB3Op8zRLrR68/JHo474C/wCmG5oPeabb4yF9m1l1J7LxJOpMZYkkknzNAsKGuNR60/I/Qh4L0dJVnVH9GH6CpbXSiyJlbmv9k/6qzDVGRVrqciIfS432NsnSawR9cea/oTSvcXwlwZXOh70b9Kxy1KBV+8yfBHssfay4u4Xh7H2iP7r/AO2osTwvDFQbTAkMshjAE6FjIHL8qrwKFtcXtSygmdj2W0+EeHrSfUt/5UXHpqe0mb/B42woAN+0D3G4v5mjkxNswQ6kHuYH8DXkvFVW5lhl0P1p71Pd4VDw7Dg3Q2e20TOUzpBH5iuiPXbcHO/6ev8AUeyOZ21phaO+vPxThcYbMR5E0vffBHsP9x6Eorlp5nQiDGojbu7xWBGNvDa7c++361EvGMSCfpn3O5n8a0XXx8EP+nSfc3eI67OMqIU0kliGHfpEGieqESRWHs8fxP8AWz5qn6Uba4/f71+6Ka62F3uJ9DOq2NP80Q6wKhvcOU/Vqkbj+ICnKLZPIEEA+EzpQLdNsQtp7j2EWGYKuYywBjWJgzO07Va6vGyPZZVwT8W4SQwYKSFg6R3iRtJ0Hx0qkxXDXVoYcixyjQKoLMRO+g57eVEYL5SQ8h7AX++Tv/dEV3C9LLL4lFCC3mYA3MwIVToxIIgjKTPrWU5wb2Z1Y8eSK3QTwnhSXVdhqqvlkRpIkT7mAP7Jqv6RdHEyyDXpGM6M28MF6shUcBZGaCBDawCBtM+fjWK6R2wl6bjA210GhIbmG0mpWRaaZTxPVaZtegxU4OwVUAZApAPNeyT7xWyt4hVRmOgUSdNhXl3QnHNeRjhkOW25TSAubRz2TqJzTt316ZgWOmYbjX9KiRpGwALw+52+qsEtJJZEBJ5k5tZ86VQYjhF5WIt2rLoPZLjtRyU+C+yPAClUhb8Ga47jlw+Hu32+opI8SdFHqSBWV6DWLdrDZ70NevnrWnU9qSpgCdcxb+9Tun11sTiLHDkMC4esukcrazE6fssfNV760WKx9q12TbzFAs/s5pMbafxFZPwa8DbGJtt/5ZCho9h0E8tWAJ331FUHGME924WGRQQAu8qoEASIPf76v+N8TtWkVrmW2WgyxA1YNC679kMT3QKr7fE7Jt9aLtvq5jPnWJ7pnfnUuO9j1OqKuzg3VIZg/KRofWnraHu/GrQWlygLtE7kzOsyd/OoLlqKylVlIDK0LdNTY4kSZI20gb0EQYkk+8/hVaNrFZFf239pv8pnv0EL8aHdqluUOwqWyxwNdUa01acnOkBIBUoFRqadNAEi1l0OXWdWiPWa0pEgiqT+hLuo6xCCZg5hpyAgGKqKXcd0gP5xkayn1SWnnOYxqdjBI+NWvCbUXGOmx90ioF4ZeQCCrkNOpjTXQdnx3nlRHCcPdQt1g5mDIOhM8qqS7oUZdi2p1QhqeGrMVD4oO4vaNE56FvN2qARPbpn9JopykGZI5bgTprrTrRqi4rIuv5SO+So1jzU++qStht3NLbcXrbBWZdSsjRlII2qmx3BmtD2nZSSZJO5+0Nt5M+NF9G7+brREdpW0MjtKBI+7V6NoOs1SbQmjMcE4Rbe8qttrsYII1B091XON6FWSp6pmR+UmVnuPP3VxsH1D9avsDU/sgGfUaelaQGqcn2FRB0CxmJRXsXCQ1rLlBMgLqQUP2ZXbblV/jMF84zNcALHUaaSNRp51BwQ/SjxBH5/lWnwuC7c0XYjFdA2+bcRu4c6JiLYuW+4sk7eOUn7lenJoZrzv5QcN81vYPFjazdAY/wDtkyR90tFej2TOordO0ZvkIFKuAGlSCzw3oJbOIvYnH3N7rm3aB5W1ykx6BV85rQLw4FpuXAA7CVgCWknLE68/IA+NAo9rDC1hUDObKBezbZpYiWc7KJJJ1POi1xj+wuHNtMp3a2sDuVEkzGkzzNZRl3Lkjzj5U+Km7iRaGotiSP27kEDzFsWx5lq03DuB2jhrVm5ZDC2NGY7udWZQNwSTqfSadwfo4puHFXkU3HY3O12oLGVidBAiO6rfiOJ6sFoJgGAOZ5D1MD1qZT22HGIDwqzbtdYltcqB9BrGiqGyzsMwIgaSDRV165hbGRQCZIGpPM7k+pJNMuisN+TXbgEurO9CYheQou5Qdwn0q3JsmkgW6lCuNasGskju8/03oO9ZHfJ8TAmlQWDre5x5ePjU1oyJFV/zkW3FvQtsAJiZjugfwqysWpAPfrTaodjgtdy1ItrzpG0e8/CkA5VrsVCcPqI9dW/WjAKTQrBs4mPypzrTjhhM8/4j9IqZloQOuwGFpwqZkqM0wsYaGve16US5oW8dRQIms1U8ehbiNG6x90n9atLTxTOIYXrMjKRK5v3gPcdO41cObAF6KwLjxopVRl00iCDPkT7q1SVlMEps4i2rL7ZyzEAyDBkaHXTvrZYWz+NW43uDY2xfQsUzAkbrz91EuWGwnbv/ACB/Ch8baCtbJVSC0SRqp0gg+p91XaWNj3/80lHglsHwOIhlPMEGAQdj7/hXpFkjQjnFYlLHh7x66Rt3bcq1vCH+jWeWnu/hVuNE3ZV/KHw4XsJcXnlJHmuvxGanfJxxQ4jAWWJl0HVPO+a32ZPmAD61f422GQg6jn5Rr8CawnyZ/wDh8ZjsE2kMLqDvHsN8Or99XATPRhSrkHwpUxUeX4nhis5a9duBSezb6zLEch1IRm1ie03d40Nc4fat3bvVIikAW8wUBmZoZizbsP8AtjXY23rnCSyl7zdpUUv2RBaAAlsnmZnTvPpUmGQqQrGSoJYjY3HJLMPNs5/vVlJ0qRa3CjAEDYfgKqsX2nROUl28kiB98qf7pozE4pRoNT3DX391VmHLuXfYE5R35bZI8h2y+vdFZ0MJvOBzoC7f7tfw99TXLQ3Ovn/OlVGPxmsAilshhWYnc+79aZfxFu2JZlSftECffvWc4zx82lypq5HP6o745nurFYm67sWdizHckyf4VcYXuJuj1V+1qCI7+8d4oW4oWCNSOZ/nSsl0Qxzi71ZIysOe4jkD+VavFtGlRKOllJ2iofCqrLkUAsxJjn9WT6tNaC2mgFUyHNdjugfHMfwX31epSYD1SnG3XQaRuDnpSCyo4n1udermBqwAGo9fI1y23aJYXwg7ss+UZGjzk7Va4G2GLsNROXTX2eXxoywApJygzuO49/nS106CrK7DsrXLioxKKRlLCGgie14+g3ozqKruD3JvYkkETdgSInKirI7xINXdUxIBaxQ92zVm1DXjSGVV5Iqva8DEGfHvqy4s4Ftz3KfwrzbDYh09kkeHL3VcYNibo9Aw4kUXZsQOfpv/ABqk6K8QN0MGGqx6g1rbaQKaVbMV9yJEnK2jDTUbyPzq/wALZrONjbS3QrHKWAIblMkQ3u51rcENBqPSqxppuLCSpJkWKtmAAhYZtYAMRJkyRp/CrDh8PbkEEiQY5EbjXUEbQanwya1Nw50YZkWJMMP2hA19APdTS2E2SYe2u0x+tWnDDlZlOo3HpVPh7bi6UMZSTlI3jcBht4SI8qssMjKwMaAgeGvxFaPglclzYbQzr+an9KwHS3/wnFMFjBojnqbndB+jk+ADK392twjax/MVmPlM4d1/D7sb2yHU849k/Az6VMHTG0bqlVV0U4n85wdi+d3tqW/tDRh94GlVk2ZLjgiyoGg661p5XVrPuTmI77mvj2U3rlKsJdjRcBRUSBGndUGF/wCzb/sL+FKlUyBAeMPZNZNj2m86VKkWjK8aP07+Y/yig1G/lSpV0rgyfIXwQfT2/wC2v41tcX7RpUqxy8lR4A+G/wDdNXy0qVZyGSGqjjzEWjBilSprkRnuiWPuhmUXXC7xmaJPhNejv7M8yN6VKnlKR5w2Jf8ApFFztGZtJMbtyrfqaVKk+F9gvJ1zrQ2J29KVKgDMcUYkYmTMKY8OydqxdKlXRElml6Ee2/pXoVjalSrKX1g7GW6Ue2n9k/jWq6B3CbBkkwTEnYTypUqJfWZ2y/wyNhaO1TcPUA3I0+k/0rSpVa7nCFf+YPIfjVla9m5/dpUqAH4j2x5UPxgTh7wO3VXP8jUqVIZhugV9xgbQDMBN3QE/1tylSpVu+TA//9k=');"></div>
+                    <div class="shop-info">
+                        <h3 class="shop-name">SLV Enterprises</h3>
+                        <div class="shop-details">
+                            <div class="shop-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>0.2 km away from college main building</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Open until 8:00 PM</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-print"></i>
+                                <span>Color & B/W, Large Format</span>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.7 (128 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="shop-card" data-shop="2">
+                    <div class="shop-image" style="background-image: url('https://content.jdmagicbox.com/v2/comp/bangalore/s5/080pxx80.xx80.151217103209.r7s5/catalogue/xerox-center-hennur-main-road-bangalore-photocopying-centres-5mx3i.jpg');"></div>
+                    <div class="shop-info">
+                        <h3 class="shop-name">Rajgopal Nagar Xerox</h3>
+                        <div class="shop-details">
+                            <div class="shop-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>0.8 km away - Campus Road</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Open 24/7</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-print"></i>
+                                <span>Thesis, Booklet, Binding</span>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.9 (254 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="shop-card" data-shop="3">
+                    <div class="shop-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4TovJHBEmfJQdPl67QtbUgHt2NqFmWZdPUw&s');"></div>
+                    <div class="shop-info">
+                        <h3 class="shop-name">Student Print Studio</h3>
+                        <div class="shop-details">
+                            <div class="shop-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>2.1 km away - Peenya 2nd phase</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>Open until 10:00 PM</span>
+                            </div>
+                            <div class="shop-detail">
+                                <i class="fas fa-print"></i>
+                                <span>Fast Service, High Quality</span>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <span>4.5 (87 reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- File Upload & Payment Section -->
+        <div id="file-section" class="content-section">
+            <h2 class="section-title"><i class="fas fa-file-upload"></i> Upload Your Files</h2>
+            <p>Drop the files you want to print below</p>
+            
+            <div class="file-drop-area" id="dropArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag & Drop your files here</h3>
+                <p>or click to browse files</p>
+                <button class="btn btn-outline"><i class="fas fa-folder-open"></i> Select Files</button>
+                <input type="file" id="fileInput" style="display: none;" multiple>
+            </div>
+            
+            <div class="file-info" id="fileInfo">
+                <h4>Selected Files:</h4>
+                <ul id="fileList"></ul>
+                <img id="filePreview" class="file-preview" src="" alt="File Preview">
+            </div>
+            
+            <h2 class="section-title" style="margin-top: 40px;"><i class="fas fa-credit-card"></i> Payment Method</h2>
+            <p>Choose your preferred payment method:</p>
+            
+            <div class="payment-options">
+                <div class="payment-card" data-payment="card">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Credit/Debit Card</h3>
+                    <p>Pay with Visa, Mastercard or Amex</p>
+                </div>
+                <div class="payment-card" data-payment="paypal">
+                    <i class="fab fa-paypal"></i>
+                    <h3>PayPal</h3>
+                    <p>Pay with your PayPal account</p>
+                </div>
+                <div class="payment-card" data-payment="wallet">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Digital Wallet</h3>
+                    <p>Apple Pay, Google Pay, etc.</p>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Printing (20 pages)</span>
+                    <span>8.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Color Printing</span>
+                    <span>2.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Service Fee</span>
+                    <span>1.50</span>
+                </div>
+                <div class="summary-item summary-total">
+                    <span>Total</span>
+                    <span>11.50</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-outline" id="backToShops"><i class="fas fa-arrow-left"></i> Back to Shops</button>
+                <button  class="btn btn-primary" id="proceedToDelivery"><i class="fas fa-lock"></i> Pay & Continue</button>
+            </div>
+        </div>
+        
+        <!-- Delivery Section -->
+        <div id="delivery-section" class="content-section">
+            <h2 class="section-title"><i class="fas fa-truck"></i> Delivery Options</h2>
+            <p>Choose how you want to receive your prints:</p>
+            
+            <div class="delivery-options">
+                <div class="delivery-option" data-delivery="pickup">
+                    <i class="fas fa-store"></i>
+                    <h3>Store Pickup</h3>
+                    <p>Pick up your prints directly from the shop</p>
+                    <div class="price">FREE</div>
+                </div>
+                <div class="delivery-option" data-delivery="delivery">
+                    <i class="fas fa-home"></i>
+                    <h3>Home Delivery</h3>
+                    <p>Get your prints delivered to your doorstep</p>
+                    <div class="price">4.99 <span class="extra-fee">+ Delivery Fee</span></div>
+                </div>
+            </div>
+            
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-item">
+                    <span>Printing (20 pages)</span>
+                    <span>8.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Color Printing</span>
+                    <span>2.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Service Fee</span>
+                    <span>1.50</span>
+                </div>
+                <div class="summary-item delivery-fee">
+                    <span>Delivery Fee</span>
+                    <span>0.00</span>
+                </div>
+                <div class="summary-item summary-total">
+                    <span>Total</span>
+                    <span>11.50</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-outline" id="backToPayment"><i class="fas fa-arrow-left"></i> Back to Payment</button>
+                <button class="btn btn-primary" id="completeOrder"><i class="fas fa-check-circle"></i> Complete Order</button>
+            </div>
+        </div>
+        
+        <!-- Confirmation Section -->
+        <div id="confirmation-section" class="content-section">
+            <div class="confirmation">
+                <i class="fas fa-check-circle"></i>
+                <h2>Order Confirmed!</h2>
+                <p>Your printing order has been successfully placed.</p>
+                <p>Order ID: <strong>PRINT-2023-8572</strong></p>
+                <p>Estimated delivery: <strong>Tomorrow by 4:00 PM</strong></p>
+                
+                <div style="margin-top: 40px;">
+                    <button class="btn btn-outline" style="margin-top: 20px;">
+                        <i class="fas fa-download"></i> Download Receipt
+                    </button>
+                    <button class="btn btn-primary" style="margin-top: 20px;">
+                        <i  onclick="location.href='priting.html'"class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const progress = document.getElementById('progress');
+        const shopSection = document.getElementById('shop-section');
+        const fileSection = document.getElementById('file-section');
+        const deliverySection = document.getElementById('delivery-section');
+        const confirmationSection = document.getElementById('confirmation-section');
+        const dropArea = document.getElementById('dropArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileList = document.getElementById('fileList');
+        const filePreview = document.getElementById('filePreview');
+        const proceedToDelivery = document.getElementById('proceedToDelivery');
+        const backToShops = document.getElementById('backToShops');
+        const backToPayment = document.getElementById('backToPayment');
+        const completeOrder = document.getElementById('completeOrder');
+        
+        // Shop selection
+        document.querySelectorAll('.shop-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.shop-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                
+                // Move to next section after a short delay
+                setTimeout(() => {
+                    shopSection.classList.remove('active-section');
+                    fileSection.classList.add('active-section');
+                    progress.style.width = '66.66%';
+                }, 500);
+            });
+        });
+        
+        // File upload handling
+        dropArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', handleFiles);
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            dropArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            dropArea.classList.remove('dragover');
+        }
+        
+        function handleFiles(e) {
+            const files = e.target.files || e.dataTransfer.files;
+            displayFiles(files);
+        }
+        
+        dropArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            displayFiles(files);
+        }
+        
+        function displayFiles(files) {
+            fileList.innerHTML = '';
+            
+            if (files.length > 0) {
+                fileInfo.style.display = 'block';
+                
+                for (let i = 0; i < files.length; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = files[i].name;
+                    fileList.appendChild(li);
+                }
+                
+                // Show preview if it's an image
+                if (files[0].type.match('image.*')) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        filePreview.src = e.target.result;
+                        filePreview.style.display = 'block';
+                    }
+                    
+                    reader.readAsDataURL(files[0]);
+                } else {
+                    filePreview.style.display = 'none';
+                }
+            } else {
+                fileInfo.style.display = 'none';
+            }
+        }
+        
+        // Payment selection
+        document.querySelectorAll('.payment-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+            });
+        });
+        
+        // Delivery selection
+        document.querySelectorAll('.delivery-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                
+                // Update delivery fee in summary
+                const deliveryFee = option.dataset.delivery === 'delivery' ? 4.99 : 0;
+                document.querySelector('.delivery-fee span:last-child').textContent = `$${deliveryFee.toFixed(2)}`;
+                
+                // Update total
+                const total = 11.50 + deliveryFee;
+                document.querySelector('.summary-total span:last-child').textContent = `$${total.toFixed(2)}`;
+            });
+        });
+        
+        // Navigation
+        proceedToDelivery.addEventListener('click', () => {
+            fileSection.classList.remove('active-section');
+            deliverySection.classList.add('active-section');
+            progress.style.width = '100%';
+        });
+        
+        backToShops.addEventListener('click', () => {
+            fileSection.classList.remove('active-section');
+            shopSection.classList.add('active-section');
+            progress.style.width = '33.33%';
+        });
+        
+        backToPayment.addEventListener('click', () => {
+            deliverySection.classList.remove('active-section');
+            fileSection.classList.add('active-section');
+            progress.style.width = '66.66%';
+        });
+        
+        completeOrder.addEventListener('click', () => {
+            deliverySection.classList.remove('active-section');
+            confirmationSection.classList.add('active-section');
+        });
+        
+        // Initialize with a selected shop for demo
+        document.querySelector('.shop-card').classList.add('selected');
+    </script>
+</body>
+</html>

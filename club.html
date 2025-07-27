@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Club Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background: #ff8e8e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .main-page {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .main-content {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .clubs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .club-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .club-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .club-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .club-info {
+            padding: 20px;
+        }
+
+        .club-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .club-desc {
+            font-size: 1rem;
+            opacity: 0.85;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .club-detail-page {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .detail-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            margin-right: 30px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .detail-info {
+            flex: 1;
+        }
+
+        .detail-name {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .detail-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            max-width: 800px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .join-btn {
+            background: #4CAF50;
+        }
+
+        .join-btn:hover {
+            background: #66BB6A;
+        }
+
+        .back-btn {
+            background: #3498db;
+        }
+
+        .back-btn:hover {
+            background: #5DADE2;
+        }
+
+        .events-section {
+            margin-top: 40px;
+        }
+
+        .events-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .event-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .event-date {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .event-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-img {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .club-img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-users"></i>
+            </div>
+            <h1>College Club </h1>
+            <p class="subtitle">Discover, Join, and Participate in Exciting Club Activities</p>
+        </header>
+
+        <!-- Main Page -->
+        <div id="main-page" class="page active">
+            <div class="main-content">
+                <h2>Welcome to Club Information Service</h2>
+                <p>Explore various clubs, join your interests, and participate in upcoming events.</p>
+                
+                <div class="clubs-container">
+                    <div class="club-card" data-club="pravaah">
+                        <div class="club-img" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQtJ3yOIiM4edkcTADgDeVVh8H90GUqNfgA&s');"></div>
+                        <div class="club-info">
+                            <h3 class="club-name">Pravaah</h3>
+                            <p class="club-desc">The official dramatics club of our college, bringing stories to life through theater.</p>
+                            <button class="btn">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="club-card" data-club="cynergy">
+                        <div class="club-img" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="club-info">
+                            <h3 class="club-name">Cynergy Coding</h3>
+                            <p class="club-desc">The coding club for tech enthusiasts, hackers, and problem solvers.</p>
+                            <button class="btn">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="club-card" data-club="anubhooti">
+                        <div class="club-img" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="club-info">
+                            <h3 class="club-name">Anubhooti</h3>
+                            <p class="club-desc">The photography club capturing moments and telling stories through lenses.</p>
+                            <button class="btn">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="club-card" data-club="rotract">
+                        <div class="club-img" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80');"></div>
+                        <div class="club-info">
+                            <h3 class="club-name">Rotaract</h3>
+                            <p class="club-desc">Service above self - community service club making a difference.</p>
+                            <button class="btn">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Club Detail Page (Hidden by default) -->
+        <div id="club-detail-page" class="page">
+            <div class="club-detail-page">
+                <div class="detail-header">
+                    <div class="detail-img" id="detail-img"></div>
+                    <div class="detail-info">
+                        <h2 class="detail-name" id="detail-name">Club Name</h2>
+                        <p class="detail-desc" id="detail-desc">Club description will appear here...</p>
+                        
+                        <div class="action-buttons">
+                            <button class="btn join-btn" id="join-btn">
+                                <i class="fab fa-whatsapp"></i> Join Club
+                            </button>
+                            <button class="btn back-btn" id="back-to-clubs">
+                                <i class="fas fa-arrow-left"></i> Back to Clubs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="events-section">
+                    <h3 class="events-title">Upcoming Events</h3>
+                    <div class="event-list" id="event-list">
+                        <!-- Events will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 College Club Portal | Connect with Passion, Create with Purpose</p>
+        </footer>
+    </div>
+
+    <script>
+        // Club data
+        const clubs = {
+            pravaah: {
+                name: "Pravaah",
+                description: "Parvaah is the official dance club of Ramaiah University of Applied Sciences (RUAS) in Bengaluru, India. The club serves as a vibrant platform for students to explore and express themselves through various dance forms, fostering creativity and cultural appreciation. With a focus on both traditional and contemporary styles, Parvaah encourages inclusivity and skill development among its members. The club regularly organizes workshops, rehearsals, and performances, providing students with opportunities to showcase their talents. Participation in Parvaah not only enhances dance proficiency but also promotes teamwork and discipline. Through its activities, the club contributes to the cultural diversity and artistic vibrancy of the university community.",
+                image: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQtJ3yOIiM4edkcTADgDeVVh8H90GUqNfgA&s')",
+                whatsapp: "https://chat.whatsapp.com/pravaahclub",
+                events: [
+                    {
+                        name: "Annual Theater Festival",
+                        date: "4-5 June 2025",
+                        description: "Three days of diverse performances including classical, contemporary, and experimental theater."
+                    },
+                    {
+                        name: "Acting Workshop",
+                        date: "29 June 2025",
+                        description: "Learn acting techniques from renowned theater artist Rajiv Verma. Open to all students."
+                    },
+                    {
+                        name: "Street Play Competition",
+                        date: "5 July 2025",
+                        description: "Theme: Environmental Awareness. Teams from across the university will participate."
+                    }
+                ]
+            },
+            cynergy: {
+                name: "Cynergy Coding",
+                description: "Cynergy Coding is the hub for technology enthusiasts and problem solvers on campus. We foster a culture of innovation, collaboration, and continuous learning in the field of computer science. Our activities include coding competitions, hackathons, workshops on emerging technologies, and collaborative projects. Whether you're a beginner looking to learn programming or an experienced coder wanting to tackle complex challenges, Cynergy offers opportunities for growth and networking with like-minded individuals.",
+                image: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')",
+                whatsapp: "https://chat.whatsapp.com/cynergycoding",
+                events: [
+                    {
+                        name: "Hackathon 2025",
+                        date: "8-10 Sep 2025",
+                        description: "36-hour coding marathon to solve real-world problems. Prizes worth ₹50,000."
+                    },
+                    {
+                        name: "AI & ML Workshop",
+                        date: "16 Sep 2025",
+                        description: "Hands-on session on machine learning algorithms with industry experts."
+                    },
+                    {
+                        name: "Code Battle",
+                        date: "30 Sep 2025",
+                        description: "Competitive programming contest with problems ranging from easy to expert level."
+                    }
+                ]
+            },
+            anubhooti: {
+                name: "Anubhooti",
+                description: "Anubhooti, the photography club, is where moments transform into memories through the lens. We celebrate the art of visual storytelling and help members develop their technical skills and artistic vision. Our activities range from photowalks and workshops on various photography techniques to exhibitions showcasing members' work. Whether you're interested in portrait, landscape, street, or experimental photography, Anubhooti provides a platform to explore, learn, and share your passion with fellow photography enthusiasts.",
+                image: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')",
+                whatsapp: "https://chat.whatsapp.com/anubhooticlub",
+                events: [
+                    {
+                        name: "Monsoon Photography Contest",
+                        date: "Ongoing",
+                        description: "Capture the essence of monsoon. Submit your best shots by 30 Sep."
+                    },
+                    {
+                        name: "Portrait Photography Workshop",
+                        date: "20 Sep 2025",
+                        description: "Learn lighting techniques, posing, and post-processing for stunning portraits."
+                    },
+                    {
+                        name: "Annual Photo Exhibition",
+                        date: "10-12 Oct 2025",
+                        description: "Showcasing the best works of our club members in the college gallery."
+                    }
+                ]
+            },
+            rotract: {
+                name: "Rotaract",
+                description: "Rotaract Club is part of the global Rotary International family, focusing on community service, professional development, and leadership growth. Our mission is to create positive change through service projects that address local community needs. We organize blood donation camps, environmental initiatives, educational programs for underprivileged children, and fundraising events for social causes. Rotaract provides members with opportunities to develop leadership skills, build professional networks, and make a meaningful difference in society.",
+                image: "linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80')",
+                whatsapp: "https://chat.whatsapp.com/rotractclub",
+                events: [
+                    {
+                        name: "Blood Donation Camp",
+                        date: "12 Sep 2025",
+                        description: "In collaboration with City Hospital. Donate blood, save lives."
+                    },
+                    {
+                        name: "Clean Campus Drive",
+                        date: "19 Sep 2025",
+                        description: "Join us to make our campus plastic-free and eco-friendly."
+                    },
+                    {
+                        name: "Teach for Change",
+                        date: "Every Saturday",
+                        description: "Volunteer to teach underprivileged children at nearby community center."
+                    }
+                ]
+            }
+        };
+
+        // DOM Elements
+        const mainPage = document.getElementById('main-page');
+        const clubDetailPage = document.getElementById('club-detail-page');
+        const backToClubsBtn = document.getElementById('back-to-clubs');
+        const joinBtn = document.getElementById('join-btn');
+        const detailName = document.getElementById('detail-name');
+        const detailDesc = document.getElementById('detail-desc');
+        const detailImg = document.getElementById('detail-img');
+        const eventList = document.getElementById('event-list');
+
+        // Event Listeners
+        document.querySelectorAll('.club-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const clubId = this.getAttribute('data-club');
+                showClubDetail(clubId);
+            });
+        });
+
+        backToClubsBtn.addEventListener('click', () => {
+            clubDetailPage.classList.remove('active');
+            mainPage.classList.add('active');
+        });
+
+        joinBtn.addEventListener('click', function() {
+            const clubId = this.getAttribute('data-club');
+            window.open(clubs[clubId].whatsapp, '_blank');
+        });
+
+        // Show club details
+        function showClubDetail(clubId) {
+            const club = clubs[clubId];
+            
+            // Update club details
+            detailName.textContent = club.name;
+            detailDesc.textContent = club.description;
+            detailImg.style.background = club.image;
+            joinBtn.setAttribute('data-club', clubId);
+            
+            // Update events
+            eventList.innerHTML = '';
+            club.events.forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = 'event-card';
+                eventElement.innerHTML = `
+                    <h4 class="event-name">${event.name}</h4>
+                    <div class="event-date">${event.date}</div>
+                    <p class="event-desc">${event.description}</p>
+                `;
+                eventList.appendChild(eventElement);
+            });
+            
+            // Switch to detail page
+            mainPage.classList.remove('active');
+            clubDetailPage.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

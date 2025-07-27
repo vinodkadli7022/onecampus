@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Your Campus Service Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css" class="src">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Campus<span>Connect</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>All Campus Services in One Place</h1>
+                <p>From laundry to printing, lost & found to club information - we've got everything you need to make your campus life easier and more organized.</p>
+                <div class="hero-btns">
+                    <a href="#services" class="btn">Explore Services</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Students on campus">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <h2 class="section-title text-center">Our Services</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">We provide a comprehensive range of services to make your campus life more convenient and enjoyable.</p>
+            
+            <div class="services-grid">
+                <!-- Laundry Service -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://media3.bsh-group.com/Product_Shots/5120x/21433238_WG34A20PIN_PGA4_def.webp" alt="Laundry Service">
+                    </div>
+                    <div class="service-content">
+                        <h3>Laundry Service</h3>
+                        <p>Professional laundry service with pick-up and delivery right to your dorm. Never worry about dirty clothes again!</p>
+                        <div class="service-price"> Pay and Use</div>
+                        <a  onclick="location.href='laundry.html'" href="#" class="btn next">Book Now</a>
+                    </div>
+                </div>
+                
+                <!-- Printing Service -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://static1.industrybuying.com/products/it-electronics/printers/multifunction-printers/ITE.MUL.27774917_1673015373979.webp" alt="Printing Service">
+                    </div>
+                    <div class="service-content">
+                        <h3>Printing Service</h3>
+                        <p>High-quality printing for assignments, projects, and notes. Color, B&W, binding and laminating available.</p>
+                        <div class="service-price">From ₹2/page</div>
+                        <a onclick="location.href='priting.html'" href="#" class="btn">Order Now</a>
+                    </div>
+                </div>
+                
+                <!-- Lost & Found -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://t4.ftcdn.net/jpg/00/90/92/25/360_F_90922570_pw5zemqkPsqA0EQ16QQZ3R9wXKGFSXT7.jpg" alt="Lost & Found">
+                    </div>
+                    <div class="service-content">
+                        <h3>Lost & Found</h3>
+                        <p>Report lost items or check our database of found objects. We'll help reunite you with your belongings.</p>
+                        <div class="service-price">Free Service</div>
+                        <a onclick="location.href='lost.html'" href="#" class="btn">Report Item</a>
+                    </div>
+                </div>
+                
+                <!-- Club Information -->
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO1LE3_lwzZaMkEoXjNu6EJaxh-BrI38knFg&s" alt="Club Information">
+                    </div>
+                    <div class="service-content">
+                        <h3>Club Information</h3>
+                        <p>Discover all campus clubs and organizations. Find your perfect match and get involved in campus life.</p>
+                        <div class="service-price">Join the club</div>
+                        <a onclick="location.href='club.html'" href="#" class="btn">Explore Clubs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works section-padding" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title text-center">How It Works</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Getting the services you need is simple with our three-step process.</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Service</h3>
+                    <p>Select from our range of campus services that fit your needs.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Book & Pay</h3>
+                    <p>Book your service online and make secure payment through our platform.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Service</h3>
+                    <p>Receive your service at your preferred location and time on campus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding" id="testimonials">
+        <div class="container">
+            <h2 class="section-title text-center">What Students Think About Our Idea</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Listen to student  suggestions for campus services.</p>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-slide">
+                    <p>"CampusConnect will be a  lifesaver! The laundry service can save so much time."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="adib.jpg" alt="Adib .">
+                        </div>
+                        <div class="author-info">
+                            <h4>Adib</h4>
+                            <p>Computer Science, 2nd Year</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <p>"If I ever lose my wallet on campus, I know I’ll get it back within hours thanks to the Lost & Found service. I’ll be so grateful for this platform!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="akshay.jpg" alt="Rahul S.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Akshay</h4>
+                            <p>Information science, 2nd Year</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <p>"The printing service can be helpfull. I can submit my assignments without worrying about printer issues at the last minute."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="akash.jpg" alt="Akash.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Akash</h4>
+                            <p>Robotics, 1st Year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title text-center">Contact Us</h2>
+            <p class="text-center" style="max-width: 700px; margin: 0 auto 40px;">Have questions or need assistance? Reach out to our team anytime.</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p># 470-P, Peenya Industrial Area 4th Phase, Peenya, Bengaluru - 560058</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>support@campusconnect.edu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+91 7022683634</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Send Us a Message</h3>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>CampusConnect</h3>
+                    <p>Your one-stop platform for all campus services, making student life easier and more convenient.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/home"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a  onclick="location.href='laundry.html'"href="#">Laundry Service</a></li>
+                        <li><a  onclick="location.href='priting.html'" href="#">Printing Service</a></li>
+                        <li><a onclick="location.href='lost.html'" href="#">Lost & Found</a></li>
+                        <li><a onclick="location.href='club.html'" href="#">Club Information</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get updates on new services and campus events.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email" style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="margin-top: 10px; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CampusConnect. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>

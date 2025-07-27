@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Laundry Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            background: #f0f5ff;
+            padding: 20px;
+            border-bottom: 1px solid #e0e6f0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+            font-weight: 500;
+            color: #6c757d;
+        }
+
+        .step.active {
+            color: #4b6cb7;
+            font-weight: 600;
+        }
+
+        .step i {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .step.active i {
+            background: #4b6cb7;
+            color: white;
+            border-color: #4b6cb7;
+        }
+
+        .content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .payment-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #4b6cb7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .machines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .machine-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid #e9ecef;
+        }
+
+        .machine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #4b6cb7;
+        }
+
+        .machine-header {
+            background: linear-gradient(90deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .machine-body {
+            padding: 20px;
+        }
+
+        .machine-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-available {
+            background: #e8f7ef;
+            color: #2ecc71;
+        }
+
+        .status-busy {
+            background: #fce8e6;
+            color: #e74c3c;
+        }
+
+        .machine-info {
+            margin: 10px 0;
+            color: #6c757d;
+        }
+
+        .machine-info i {
+            margin-right: 10px;
+            color: #4b6cb7;
+            width: 20px;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .time-slot {
+            background: #f1f6ff;
+            border: 1px solid #d0ddf7;
+            border-radius: 8px;
+            padding: 8px 5px;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .time-slot:hover {
+            background: #4b6cb7;
+            color: white;
+        }
+
+        .time-slot.selected {
+            background: #4b6cb7;
+            color: white;
+            border-color: #4b6cb7;
+        }
+
+        .time-slot.booked {
+            background: #e9ecef;
+            color: #adb5bd;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .confirmation {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .confirmation-icon {
+            font-size: 80px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+
+        .confirmation h3 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-details {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #6c757d;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                margin: 10px 0;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .machines-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tshirt"></i> Campus Laundry Service</h1>
+            <p>Book your washing machine slot in just a few clicks</p>
+        </header>
+        
+        <div class="steps-container">
+            <div class="step active" id="step1">
+                <i class="fas fa-credit-card"></i>
+                <span>Payment Verification</span>
+            </div>
+            <div class="step" id="step2">
+                <i class="fas fa-washing-machine"></i>
+                <span>Select Machine</span>
+            </div>
+            <div class="step" id="step3">
+                <i class="fas fa-calendar-check"></i>
+                <span>Booking Confirmation</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Payment Screen -->
+            <div class="screen active" id="paymentScreen">
+                <h2>Verify Your Payment</h2>
+                <div class="payment-form">
+                    <div class="form-group">
+                        <label for="paymentId"><i class="fas fa-receipt"></i> Payment ID</label>
+                        <input type="text" id="paymentId" placeholder="Enter your payment transaction ID">
+                    </div>
+                    <button class="btn" id="verifyPayment">
+                        Verify Payment & Proceed <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <div style="margin-top: 25px; background: #e8f4ff; padding: 15px; border-radius: 10px;">
+                        <h3 style="color: #2c3e50; font-size: 18px; margin-bottom: 10px;">
+                            <i class="fas fa-info-circle"></i> Payment Information
+                        </h3>
+                        <p>Please enter the payment ID you received after completing your laundry service payment. This ID is typically a 12-digit alphanumeric code.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Machine Selection Screen -->
+            <div class="screen" id="machineScreen">
+                <h2>Select a Washing Machine</h2>
+                <p style="text-align: center; margin-bottom: 20px; color: #6c757d;">Available machines for today</p>
+                
+                <div class="machines-grid">
+                    <div class="machine-card">
+                        <div class="machine-header">
+                            <h3>Machine #101</h3>
+                            <p>Front Load • 8kg Capacity</p>
+                        </div>
+                        <div class="machine-body">
+                            <div class="machine-status status-available">Available</div>
+                            <div class="machine-info">
+                                <i class="fas fa-clock"></i> Available time slots:
+                            </div>
+                            <div class="time-slots">
+                                <div class="time-slot" data-time="9:00-9:30">9:00-9:30</div>
+                                <div class="time-slot" data-time="9:30-10:00">9:30-10:00</div>
+                                <div class="time-slot booked" data-time="10:00-10:30">10:00-10:30</div>
+                                <div class="time-slot" data-time="10:30-11:00">10:30-11:00</div>
+                                <div class="time-slot" data-time="11:00-11:30">11:00-11:30</div>
+                                <div class="time-slot booked" data-time="11:30-12:00">11:30-12:00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="machine-card">
+                        <div class="machine-header">
+                            <h3>Machine #102</h3>
+                            <p>Top Load • 10kg Capacity</p>
+                        </div>
+                        <div class="machine-body">
+                            <div class="machine-status status-available">Available</div>
+                            <div class="machine-info">
+                                <i class="fas fa-clock"></i> Available time slots:
+                            </div>
+                            <div class="time-slots">
+                                <div class="time-slot booked" data-time="9:00-9:30">9:00-9:30</div>
+                                <div class="time-slot booked" data-time="9:30-10:00">9:30-10:00</div>
+                                <div class="time-slot" data-time="10:00-10:30">10:00-10:30</div>
+                                <div class="time-slot" data-time="10:30-11:00">10:30-11:00</div>
+                                <div class="time-slot" data-time="11:00-11:30">11:00-11:30</div>
+                                <div class="time-slot" data-time="11:30-12:00">11:30-12:00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="machine-card">
+                        <div class="machine-header">
+                            <h3>Machine #103</h3>
+                            <p>Front Load • 9kg Capacity</p>
+                        </div>
+                        <div class="machine-body">
+                            <div class="machine-status status-available">Available</div>
+                            <div class="machine-info">
+                                <i class="fas fa-clock"></i> Available time slots:
+                            </div>
+                            <div class="time-slots">
+                                <div class="time-slot" data-time="9:00-9:30">9:00-9:30</div>
+                                <div class="time-slot" data-time="9:30-10:00">9:30-10:00</div>
+                                <div class="time-slot booked" data-time="10:00-10:30">10:00-10:30</div>
+                                <div class="time-slot booked" data-time="10:30-11:00">10:30-11:00</div>
+                                <div class="time-slot" data-time="11:00-11:30">11:00-11:30</div>
+                                <div class="time-slot" data-time="11:30-12:00">11:30-12:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="confirmBooking" style="max-width: 300px; margin: 30px auto 0;">
+                    Confirm Booking <i class="fas fa-check"></i>
+                </button>
+            </div>
+            
+            <!-- Confirmation Screen -->
+            <div class="screen" id="confirmationScreen">
+                <div class="confirmation">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Booking Confirmed!</h3>
+                    <p>Your laundry slot has been successfully booked.</p>
+                    
+                    <div class="confirmation-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Booking ID:</span>
+                            <span class="detail-value">LAU-2023-5874</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Machine:</span>
+                            <span class="detail-value">#101 (Front Load)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Time Slot:</span>
+                            <span class="detail-value">Today, 9:00 AM - 9:30 AM</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Location:</span>
+                            <span class="detail-value">Campus Laundry Room A</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Payment ID:</span>
+                            <span class="detail-value">PAY-5X8H2K9M</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="newBooking" style="background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);">
+                        <i class="fas fa-plus"></i> Create Another Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const paymentScreen = document.getElementById('paymentScreen');
+        const machineScreen = document.getElementById('machineScreen');
+        const confirmationScreen = document.getElementById('confirmationScreen');
+        const verifyPaymentBtn = document.getElementById('verifyPayment');
+        const confirmBookingBtn = document.getElementById('confirmBooking');
+        const newBookingBtn = document.getElementById('newBooking');
+        const paymentIdInput = document.getElementById('paymentId');
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const timeSlots = document.querySelectorAll('.time-slot');
+        
+        // Time slot selection
+        timeSlots.forEach(slot => {
+            if (!slot.classList.contains('booked')) {
+                slot.addEventListener('click', () => {
+                    // Remove selection from all slots
+                    document.querySelectorAll('.time-slot.selected').forEach(s => {
+                        s.classList.remove('selected');
+                    });
+                    // Select clicked slot
+                    slot.classList.add('selected');
+                });
+            }
+        });
+        
+        // Verify Payment
+        verifyPaymentBtn.addEventListener('click', () => {
+            if (paymentIdInput.value.trim() === '') {
+                alert('Please enter your payment ID');
+                return;
+            }
+            
+            // Switch to machine selection screen
+            paymentScreen.classList.remove('active');
+            machineScreen.classList.add('active');
+            
+            // Update steps
+            step1.classList.remove('active');
+            step2.classList.add('active');
+        });
+        
+        // Confirm Booking
+        confirmBookingBtn.addEventListener('click', () => {
+            const selectedSlot = document.querySelector('.time-slot.selected');
+            
+            if (!selectedSlot) {
+                alert('Please select a time slot');
+                return;
+            }
+            
+            // Switch to confirmation screen
+            machineScreen.classList.remove('active');
+            confirmationScreen.classList.add('active');
+            
+            // Update steps
+            step2.classList.remove('active');
+            step3.classList.add('active');
+            
+            // Update booking details
+            const timeSlot = selectedSlot.dataset.time;
+            document.querySelector('.detail-value:nth-child(2)').textContent = '#101 (Front Load)';
+            document.querySelector('.detail-value:nth-child(3)').textContent = `Today, ${timeSlot}`;
+            document.querySelector('.detail-value:nth-child(5)').textContent = paymentIdInput.value.trim();
+        });
+        
+        // New Booking
+        newBookingBtn.addEventListener('click', () => {
+            // Reset to initial state
+            confirmationScreen.classList.remove('active');
+            paymentScreen.classList.add('active');
+            
+            // Reset steps
+            step3.classList.remove('active');
+            step1.classList.add('active');
+            
+            // Clear input and selections
+            paymentIdInput.value = '';
+            document.querySelectorAll('.time-slot.selected').forEach(s => {
+                s.classList.remove('selected');
+            });
+        });
+    </script>
+</body>
+</html>
